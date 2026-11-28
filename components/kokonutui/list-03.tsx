@@ -9,6 +9,8 @@ import {
   PiggyBank,
   TrendingUp,
   CreditCard,
+  Building2,
+  Landmark,
 } from "lucide-react"
 import React from "react"
 
@@ -88,18 +90,40 @@ const ITEMS: ListItem[] = [
     status: "in-progress",
     progress: 45,
   },
+  {
+    id: "4",
+    title: "Real Estate Fund",
+    subtitle: "Property down payment reserve",
+    icon: Building2,
+    iconStyle: "investment",
+    date: "Target: Sep 2025",
+    amount: "$80,000",
+    status: "in-progress",
+    progress: 55,
+  },
+  {
+    id: "5",
+    title: "Tax & Treasury Reserve",
+    subtitle: "Annual tax & T-bill allocation",
+    icon: Landmark,
+    iconStyle: "savings",
+    date: "Target: Apr 2025",
+    amount: "$20,000",
+    status: "completed",
+    progress: 100,
+  },
 ]
 
 export default function List03({ items = ITEMS, className }: List03Props) {
   return (
-    <div className={cn("w-full overflow-x-auto scrollbar-none", className)}>
-      <div className="flex gap-3 min-w-full p-1">
+    <div className={cn("w-full", className)}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 w-full p-1">
         {items.map((item) => (
           <div
             key={item.id}
             className={cn(
               "flex flex-col",
-              "w-[280px] shrink-0",
+              "w-full min-w-0",
               "bg-white dark:bg-zinc-900/70",
               "rounded-xl",
               "border border-zinc-100 dark:border-zinc-800",
