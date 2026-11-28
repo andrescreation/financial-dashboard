@@ -1,4 +1,4 @@
-import { LogOut, MoveUpRight, Settings, CreditCard, FileText } from "lucide-react"
+import { LogOut, MoveUpRight, Settings, CreditCard, FileText, Mail } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -13,20 +13,23 @@ interface MenuItem {
 interface Profile01Props {
   name: string
   role: string
+  email?: string
   avatar: string
   subscription?: string
 }
 
 const defaultProfile = {
-  name: "Eugene An",
-  role: "Prompt Engineer",
-  avatar: "https://ferf1mheo22r9ira.public.blob.vercel-storage.com/avatar-02-albo9B0tWOSLXCVZh9rX9KFxXIVWMr.png",
-  subscription: "Free Trial",
+  name: "Andre",
+  role: "Financial Architect",
+  email: "andrescreation1@gmail.com",
+  avatar: "/placeholder-user.jpg",
+  subscription: "Pro Plan",
 } satisfies Required<Profile01Props>
 
 export default function Profile01({
   name = defaultProfile.name,
   role = defaultProfile.role,
+  email = defaultProfile.email,
   avatar = defaultProfile.avatar,
   subscription = defaultProfile.subscription,
 }: Partial<Profile01Props> = defaultProfile) {
@@ -42,6 +45,13 @@ export default function Profile01({
       label: "Settings",
       href: "#",
       icon: <Settings className="w-4 h-4" />,
+    },
+    {
+      label: "Contact & Support",
+      value: email,
+      href: "mailto:andrescreation1@gmail.com",
+      icon: <Mail className="w-4 h-4" />,
+      external: true,
     },
     {
       label: "Terms & Policies",
@@ -68,9 +78,15 @@ export default function Profile01({
             </div>
 
             {/* Profile Info */}
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{name}</h2>
-              <p className="text-zinc-600 dark:text-zinc-400">{role}</p>
+              <p className="text-zinc-600 dark:text-zinc-400 text-sm">{role}</p>
+              <a
+                href={`mailto:${email}`}
+                className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 truncate block mt-0.5"
+              >
+                {email}
+              </a>
             </div>
           </div>
           <div className="h-px bg-zinc-200 dark:bg-zinc-800 my-6" />

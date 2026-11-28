@@ -13,6 +13,7 @@ import {
   Video,
   Settings,
   HelpCircle,
+  Mail,
   Menu,
 } from "lucide-react"
 
@@ -67,28 +68,19 @@ export default function Sidebar() {
       >
         <div className="h-full flex flex-col">
           <Link
-            href="https://kokonutui.com/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/dashboard"
             className="h-16 px-6 flex items-center border-b border-gray-200 dark:border-[#1F1F23]"
           >
             <div className="flex items-center gap-3">
               <Image
-                src="https://kokonutui.com/logo.svg"
-                alt="Acme"
+                src="/icon.svg"
+                alt="Andre Finance"
                 width={32}
                 height={32}
-                className="flex-shrink-0 hidden dark:block"
-              />
-              <Image
-                src="https://kokonutui.com/logo-black.svg"
-                alt="Acme"
-                width={32}
-                height={32}
-                className="flex-shrink-0 block dark:hidden"
+                className="flex-shrink-0"
               />
               <span className="text-lg font-semibold hover:cursor-pointer text-gray-900 dark:text-white">
-                KokonutUI
+                Andre Finance
               </span>
             </div>
           </Link>
@@ -159,8 +151,11 @@ export default function Sidebar() {
               <NavItem href="#" icon={Settings}>
                 Settings
               </NavItem>
-              <NavItem href="#" icon={HelpCircle}>
-                Help
+              <NavItem href="mailto:andrescreation1@gmail.com" icon={HelpCircle}>
+                Help & Support
+              </NavItem>
+              <NavItem href="mailto:andrescreation1@gmail.com" icon={Mail}>
+                Contact Andre
               </NavItem>
             </div>
           </div>
