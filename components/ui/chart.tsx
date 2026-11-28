@@ -105,13 +105,6 @@ ${colorConfig
     />
   )
 }
-`,
-          )
-          .join('\n'),
-      }}
-    />
-  )
-}
 
 const ChartTooltip = RechartsPrimitive.Tooltip
 
